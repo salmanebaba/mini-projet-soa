@@ -95,8 +95,8 @@ Databases (PostgreSQL & MongoDB)
 
 ```bash
 # Clone the repository
-git clone <repo-url>
-cd myheart
+git clone https://github.com/salmanebaba/mini-projet-soa
+cd mini-projet-soa
 
 # Start all services
 docker-compose up --build -d

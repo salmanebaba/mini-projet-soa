@@ -1,0 +1,220 @@
+# ============================================
+# IDE & Editor
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+
+# ============================================
+# Build & Dependencies
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.eslintcache
+dist/
+build/
+out/
+*.jar
+*.war
+target/
+.gradle/
+.maven/
+
+# ============================================
+# Environment Variables
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ============================================
+# Docker
+# ============================================
+postgres_data/
+mongodb_data/
+.docker/
+
+# ============================================
+# Frontend (Next.js)
+# ============================================
+frontend/.next/
+frontend/out/
+frontend/.cache/
+frontend/.turbo/
+frontend/coverage/
+frontend/.vercel
+
+# ============================================
+# Spring Boot
+# ============================================
+auth-service/target/
+auth-service/.classpath
+auth-service/.project
+auth-service/.settings/
+auth-service/bin/
+
+patient-service/target/
+patient-service/.classpath
+patient-service/.project
+patient-service/.settings/
+patient-service/bin/
+
+appointment-service/target/
+appointment-service/.classpath
+appointment-service/.project
+appointment-service/.settings/
+appointment-service/bin/
+
+medical-record-service/target/
+medical-record-service/.classpath
+medical-record-service/.project
+medical-record-service/.settings/
+medical-record-service/bin/
+
+prescription-service/target/
+prescription-service/.classpath
+prescription-service/.project
+prescription-service/.settings/
+prescription-service/bin/
+
+billing-service/target/
+billing-service/.classpath
+billing-service/.project
+billing-service/.settings/
+billing-service/bin/
+
+# ============================================
+# Flask/Python (Laboratory Service)
+# ============================================
+laboratory-service/__pycache__/
+laboratory-service/*.py[cod]
+laboratory-service/*$py.class
+laboratory-service/*.so
+laboratory-service/.Python
+laboratory-service/build/
+laboratory-service/develop-eggs/
+laboratory-service/dist/
+laboratory-service/downloads/
+laboratory-service/eggs/
+laboratory-service/.eggs/
+laboratory-service/lib/
+laboratory-service/lib64/
+laboratory-service/parts/
+laboratory-service/sdist/
+laboratory-service/var/
+laboratory-service/wheels/
+laboratory-service/pip-wheel-metadata/
+laboratory-service/.egg-info/
+laboratory-service/pip-log.txt
+laboratory-service/pip-delete-this-directory.txt
+laboratory-service/.venv
+laboratory-service/venv/
+laboratory-service/ENV/
+laboratory-service/env/
+
+# ============================================
+# OS
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ============================================
+# Logs
+# ============================================
+logs/
+*.log
+*.logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# ============================================
+# Testing
+# ============================================
+.nyc_output/
+coverage/
+*.lcov
+.mocha_output
+junit.xml
+
+# ============================================
+# Database
+# ============================================
+*.sql.bak
+*.sqlite
+*.db
+*.sqlite3
+
+# ============================================
+# Misc
+# ============================================
+*.bak
+*.tmp
+*.temp
+.cache
+.parcel-cache
+.next
+.nuxt
+dist
+.cache/
+.vuepress/dist
+.serverless/
+.fusebox/
+.dynamodb/
+.tern-port
+.vscode-test
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# ============================================
+# Project Specific
+# ============================================
+output.txt
+response.txt
+test.zip
+*.pdf
+!Enoncé*.pdf
+!README.pdf
+
+# ============================================
+# Temporary Files
+# ============================================
+*.tmp
+*.temp
+.#*
+*#
+
+# ============================================
+# Sensitive Information
+# ============================================
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+.secrets/frontend/.git

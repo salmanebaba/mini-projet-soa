@@ -1,0 +1,1194 @@
+{
+  "info": {
+    "name": "MyHeart Microservices Complete API",
+    "_postman_id": "myheart-complete-api-v1",
+    "description": "Complete comprehensive API test suite for MyHeart Healthcare Microservices: Auth, Patient, Appointment, Medical Records, Prescriptions, Billing, and Laboratory services.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "AUTH_URL",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "PATIENT_URL",
+      "value": "http://localhost:8082",
+      "type": "string"
+    },
+    {
+      "key": "APPOINTMENT_URL",
+      "value": "http://localhost:8083",
+      "type": "string"
+    },
+    {
+      "key": "MEDICAL_RECORD_URL",
+      "value": "http://localhost:8084",
+      "type": "string"
+    },
+    {
+      "key": "PRESCRIPTION_URL",
+      "value": "http://localhost:8085",
+      "type": "string"
+    },
+    {
+      "key": "BILLING_URL",
+      "value": "http://localhost:8086",
+      "type": "string"
+    },
+    {
+      "key": "LAB_URL",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "TOKEN",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PATIENT_ID",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "APPOINTMENT_ID",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "RECORD_ID",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "PRESCRIPTION_ID",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "INVOICE_ID",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth Service",
+      "item": [
+        {
+          "name": "Register User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Response has JWT token', function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('token');",
+                  "    pm.collectionVariables.set('TOKEN', json.token);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"patient1\",\n    \"email\": \"patient1@example.com\",\n    \"password\": \"SecurePass123!\",\n    \"role\": \"PATIENT\"\n}"
+            },
+            "url": {
+              "raw": "{{AUTH_URL}}/api/auth/register",
+              "host": ["{{AUTH_URL}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Response has JWT token', function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('token');",
+                  "    pm.collectionVariables.set('TOKEN', json.token);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"patient1\",\n    \"password\": \"SecurePass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{AUTH_URL}}/api/auth/login",
+              "host": ["{{AUTH_URL}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Patient Service",
+      "item": [
+        {
+          "name": "Get All Patients",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/patients",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "patients"]
+            }
+          }
+        },
+        {
+          "name": "Create Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Patient created', function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('id');",
+                  "    pm.collectionVariables.set('PATIENT_ID', json.id);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"userId\": 1,\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"phone\": \"555-1234\",\n    \"dateOfBirth\": \"1990-01-15\",\n    \"gender\": \"MALE\",\n    \"bloodType\": \"O+\",\n    \"city\": \"New York\",\n    \"address\": \"123 Main St\",\n    \"postalCode\": \"10001\",\n    \"country\": \"USA\",\n    \"allergies\": \"None\",\n    \"medicationHistory\": \"None\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/patients",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "patients"]
+            }
+          }
+        },
+        {
+          "name": "Get Patient by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/patients/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "patients", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Patient by User ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/patients/user/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "patients", "user", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Patients",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/patients/active/list",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "patients", "active", "list"]
+            }
+          }
+        },
+        {
+          "name": "Update Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstName\": \"Jane\",\n    \"phone\": \"555-5678\",\n    \"city\": \"Boston\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/patients/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "patients", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 204 or 200', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/patients/999",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "patients", "999"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Appointment Service",
+      "item": [
+        {
+          "name": "Get All Appointments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/appointments",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "appointments"]
+            }
+          }
+        },
+        {
+          "name": "Create Appointment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Appointment created', function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('id');",
+                  "    pm.collectionVariables.set('APPOINTMENT_ID', json.id);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patientId\": 1,\n    \"practitionerId\": 2,\n    \"appointmentDate\": \"2026-03-15T14:30:00\",\n    \"durationMinutes\": 30,\n    \"status\": \"SCHEDULED\",\n    \"reasonForVisit\": \"General Checkup\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/appointments",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "appointments"]
+            }
+          }
+        },
+        {
+          "name": "Get Appointment by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/appointments/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "appointments", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Appointments by Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/appointments/patient/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "appointments", "patient", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Appointment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"appointmentDate\": \"2026-03-20T15:00:00\",\n    \"reasonForVisit\": \"Follow-up Visit\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/appointments/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "appointments", "1"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Appointment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 or 204', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/appointments/999",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "appointments", "999"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Medical Record Service",
+      "item": [
+        {
+          "name": "Get All Medical Records",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/medical-records",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "medical-records"]
+            }
+          }
+        },
+        {
+          "name": "Create Medical Record",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Record created', function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('id');",
+                  "    pm.collectionVariables.set('RECORD_ID', json.id);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patientId\": 1,\n    \"chiefComplaint\": \"Headache\",\n    \"historyOfPresentIllness\": \"Persistent headache for 2 days\",\n    \"diagnosis\": \"Tension headache\",\n    \"treatmentPlan\": \"Rest and pain management\",\n    \"medications\": \"Ibuprofen 400mg\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/medical-records",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "medical-records"]
+            }
+          }
+        },
+        {
+          "name": "Get Medical Record by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/medical-records/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "medical-records", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Records by Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/medical-records/patient/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "medical-records", "patient", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Medical Record",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"diagnosis\": \"Severe tension headache\",\n    \"treatmentPlan\": \"Prescription medication + Rest\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/medical-records/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "medical-records", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Prescription Service",
+      "item": [
+        {
+          "name": "Get All Prescriptions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/prescriptions",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "prescriptions"]
+            }
+          }
+        },
+        {
+          "name": "Create Prescription",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Prescription created', function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('id');",
+                  "    pm.collectionVariables.set('PRESCRIPTION_ID', json.id);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patientId\": 1,\n    \"prescribedByDoctorId\": 5,\n    \"notes\": \"Take twice daily after meals\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/prescriptions",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "prescriptions"]
+            }
+          }
+        },
+        {
+          "name": "Get Prescription by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/prescriptions/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "prescriptions", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Prescriptions by Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/prescriptions/patient/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "prescriptions", "patient", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Prescription Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/prescriptions/1/status/EXPIRED",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "prescriptions", "1", "status", "EXPIRED"]
+            }
+          }
+        },
+        {
+          "name": "Refill Prescription",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 or 201', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/prescriptions/1/refill",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "prescriptions", "1", "refill"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Billing Service",
+      "item": [
+        {
+          "name": "Get All Invoices",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/billing",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "billing"]
+            }
+          }
+        },
+        {
+          "name": "Create Invoice",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Invoice created', function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('id');",
+                  "    pm.collectionVariables.set('INVOICE_ID', json.id);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patientId\": 1,\n    \"appointmentId\": 1,\n    \"amount\": 150.00,\n    \"notes\": \"Consultation fee\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/billing",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "billing"]
+            }
+          }
+        },
+        {
+          "name": "Get Invoice by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/billing/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "billing", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Invoices by Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/billing/patient/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "billing", "patient", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Invoice Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/billing/1/status/PAID",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "billing", "1", "status", "PAID"]
+            }
+          }
+        },
+        {
+          "name": "Process Payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 or 201', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"invoiceId\": 1,\n    \"paymentMethod\": \"CREDIT_CARD\",\n    \"amount\": 150.00\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/billing/payments",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "billing", "payments"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Laboratory Service",
+      "item": [
+        {
+          "name": "Get All Lab Tests",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{LAB_URL}}/api/lab/tests",
+              "host": ["{{LAB_URL}}"],
+              "path": ["api", "lab", "tests"]
+            }
+          }
+        },
+        {
+          "name": "Create Lab Test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 or 201', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patientId\": 1,\n    \"testName\": \"Complete Blood Count\",\n    \"description\": \"Hemoglobin, Hematocrite, Platelets\"\n}"
+            },
+            "url": {
+              "raw": "{{LAB_URL}}/api/lab/tests",
+              "host": ["{{LAB_URL}}"],
+              "path": ["api", "lab", "tests"]
+            }
+          }
+        },
+        {
+          "name": "Get Lab Test by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{LAB_URL}}/api/lab/tests/1",
+              "host": ["{{LAB_URL}}"],
+              "path": ["api", "lab", "tests", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Lab Tests by Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{LAB_URL}}/api/lab/patient/1",
+              "host": ["{{LAB_URL}}"],
+              "path": ["api", "lab", "patient", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Lab Test Results",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"testName\": \"Complete Blood Count\",\n    \"status\": \"COMPLETED\",\n    \"results\": {\n        \"hemoglobin\": \"14.5 g/dL\",\n        \"hematocrit\": \"43%\",\n        \"platelets\": \"250K/µL\"\n    }\n}"
+            },
+            "url": {
+              "raw": "{{LAB_URL}}/api/lab/tests/1",
+              "host": ["{{LAB_URL}}"],
+              "path": ["api", "lab", "tests", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

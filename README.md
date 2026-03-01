@@ -436,7 +436,7 @@ docker-compose ps
 | Medical Record Service | 8084 | http://localhost:8084 |
 | Prescription Service | 8085 | http://localhost:8085 |
 | Billing Service | 8086 | http://localhost:8086 |
-| Laboratory Service | 8087 | http://localhost:8087 |
+| Laboratory Service | 8000 | http://localhost:8000 |
 
 ### Bases de données
 

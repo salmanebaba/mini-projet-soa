@@ -22,7 +22,7 @@
 The system is built on a **distributed microservices architecture** where each business function is a separate, independently deployable service. All requests pass through an **API Gateway** (Next.js) which routes them to the appropriate microservice.
 
 ```
-Frontend (Port 3000)
+Frontend (Port 8080)
     ↓
 API Gateway (Next.js)
     ↓
@@ -33,7 +33,7 @@ Databases (PostgreSQL & MongoDB)
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│              FRONTEND (Next.js/React) — Port 3000            │
+│              FRONTEND (Next.js/React) — Port 8080           │
 └────────────────────────┬────────────────────────────────────┘
                          │
       ┌──────────────────┼──────────────────┐
